@@ -1,6 +1,6 @@
 ---
 name: finalize-department-files
-description: Finalize completed university department-file work and archive incoming department scans by identifying business packets, preserving active work and unresolved evidence, standardizing names, verifying moves and hashes, recording manifests, and refreshing the local index. Use for completed task cleanup or incoming scans for ongoing or archived department work. Also use when the user asks to gather component originals under an active packet while exposing named canonical bundles.
+description: Finalize completed university department-file work and archive incoming department scans by identifying business packets, preserving active work and unresolved evidence, standardizing names, verifying moves and hashes, recording manifests, and refreshing the local index. Use for completed task cleanup, event photo archiving, or incoming scans for ongoing or archived department work. Also use when the user asks to gather component originals under an active packet while exposing named canonical bundles.
 ---
 
 # Finalize Department Files
@@ -16,6 +16,12 @@ When the user requests an original-storage folder while keeping named integrated
 Inventory the current components and recoverable originals already moved to technical backup using the existing move maps. Bring those originals into durable original storage rather than leaving the user's only component copies in TEMP. Preserve relative business/stage paths, raw media, signatures, scans and source forms; do not flatten colliding names or merge unrelated activities. An entire folder may be relocated intact only within the user's authorized layout scope.
 
 Before moving linked sources, inventory their current reference consumers. After byte-preserving moves, update authorized calendar/index references through their current versioned interfaces and verify the saved paths while preserving unrelated fields; do not keep scattered active copies solely to avoid repairing links. Record collisions or failed reference updates precisely. Require the requested visible canonical-file set, preserved original inventory and move-integrity results. Keep technical manifests outside the active deliverable view. A content-review waiver does not invite document resaving or rendering during this organization step; perform only the authorized move-integrity and reference checks.
+
+## Event photographs with conflicting dates or times
+
+When archiving event photos by phase, inspect representative frames across the whole set and map each group using the activity, setting, participant roles or counts, signage, and the user's identification. If the user reports unreliable dates or times, treat filename and EXIF timestamps as recorded metadata. Keep the planned schedule, recorded metadata, and confirmed event facts distinct. In particular, an earlier recorded timestamp cannot assign a seated discussion to the pre-event phase when the user or event evidence identifies it as the post-event session.
+
+Before moving, record each group's visible scene, phase, evidence, and any unresolved date or time conflict in the manifest. Use the confirmed phase in folder names, and preserve the photo filename, bytes, and metadata. After a correction, reconcile the exact affected files and titles against the user's mapping, remove superseded folder locations through verified moves, and check the final counts and hashes. Leave actual date or time unset when evidence only confirms the event phase.
 
 ## Incoming scans for an existing business packet
 
