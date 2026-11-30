@@ -33,6 +33,8 @@ When archiving event photos by phase, inspect representative frames across the w
 
 Before moving, record each group's visible scene, phase, evidence, and any unresolved date or time conflict in the manifest. Use the confirmed phase in folder names, and preserve the photo filename, bytes, and metadata. After a correction, reconcile the exact affected files and titles against the user's mapping, remove superseded folder locations through verified moves, and check the final counts and hashes. Leave actual date or time unset when evidence only confirms the event phase.
 
+Treat a chronological assignment made from unreliable metadata as provisional even after it is used for filing. If the user swaps two assigned sessions, keep their schedule folder labels, verify both outgoing file sets and hash-preserving destinations, and reconcile the active manifest and index with the new mapping. Apply the updated mapping to any photo-based findings still being prepared.
+
 ## Incoming scans for an existing business packet
 
 Use this scoped path when asked to archive incoming scans, even if the underlying work is ongoing. Establish the packet and its current status from current evidence. Put the authoritative scan in the existing business folder inside `00_작업중` when the work is ongoing; if the work is already archived, put it directly in the existing permanent business packet. Scan arrival alone does not complete the work or authorize moving editable sources, closing the task, or clearing its working folder. Apply closeout-only residue and completion checks only to an actual authorized closeout.
