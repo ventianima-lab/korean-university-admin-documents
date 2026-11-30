@@ -9,6 +9,14 @@ Treat completed-work archiving as verified records closeout. Handle incoming sca
 
 Do not broaden the cleanup to unrelated files merely because they share the same work folder.
 
+## Archiving means moving local files
+
+Treat “아카이빙” or “archive these files” as an instruction to move the scoped local originals into the verified business folder. Apply this to individual photos, scans, and supporting documents as well as completed packets. Leave a local source in place only if the user asks for a copy or retention, or a concrete conflict or access problem blocks the move. Record a blocked move as incomplete even if a safe copy already exists.
+
+For an email or cloud attachment with no local source, retrieve the file and move the downloaded working file into the packet. Record the message or cloud item and the original attachment name as provenance. An instruction to archive the file does not change the original email or cloud item.
+
+If an earlier pass copied the file into the intended destination, compare source and destination size and SHA-256 before correcting it. Follow the authorized duplicate-handling policy for the earlier copy and verify its recovery path before moving the original into the freed destination. Verify that the original local path and task-created staging paths are absent and that the destination size and SHA-256 match the pre-move source. Record the earlier copy's disposition. If an unexpected collision or verification failure occurs, preserve the surviving files and report the specific blocker.
+
 ## Originals inside an active working packet
 
 When the user requests an original-storage folder while keeping named integrated bundles visible, treat that as working-folder organization, not business completion or permanent closeout. Use the requested original-storage folder inside the actual packet; this explicit layout overrides the generic prohibition on new archive wrappers for completed records. Keep the named canonical bundles at the requested working-folder level, preserve phase and claim boundaries inside original storage, and do not resave documents merely to move them.
