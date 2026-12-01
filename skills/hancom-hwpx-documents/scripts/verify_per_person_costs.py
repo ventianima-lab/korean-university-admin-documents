@@ -20,6 +20,11 @@ current_planned each contain source_total:{amount,source}, rows:[{id,amount,
 basis,source,bindings:[...]}], and total_bindings:[...]. Bindings locate saved
 HWPX paragraphs. Optional future_evidence_blanks:[{path,section,table,row,col,
 paragraph,reason}] verifies deliberately blank unsupported evidence separately.
+With --sum-formula-check, JSON totals[{target, expression, source,
+inputs:[{binding, amount, source}]}] pairs each live SUM field with an
+independently resolved expression and source-backed input bindings. Bindings
+use the same paragraph coordinates as the other checks. This is a saved-value
+and expression check, not a native recalculation.
 """
 import argparse
 import json
@@ -97,6 +102,76 @@ def _saved_amount(binding):
             if cached is not None and cached != visible:
                 raise ValueError(f"Visible amount {visible} disagrees with FORMULA Command cached result {cached}")
     return visible, text
+
+
+def verify_sum_formulas(spec):
+    """Compare exact saved SUM fields with independently resolved expressions and inputs."""
+    totals = spec.get("totals")
+    if not isinstance(totals, list) or not totals:
+        raise ValueError("At least one independently mapped SUM field is required")
+    checked = []
+    targets = set()
+
+    def location(binding):
+        return (
+            Path(binding["path"]).resolve(),
+            binding.get("section", "Contents/section0.xml"),
+            binding["table"], binding["row"], binding["col"], binding["paragraph"],
+        )
+
+    for entry in totals:
+        target = entry["target"]
+        target_location = location(target)
+        if target_location in targets:
+            raise ValueError("Duplicate mapped SUM field")
+        targets.add(target_location)
+        expected_formula = entry["expression"]
+        if not expected_formula.startswith("=SUM(") or not entry.get("source", "").strip():
+            raise ValueError("An independently resolved SUM expression and its basis are required")
+
+        inputs = entry["inputs"]
+        if not inputs:
+            raise ValueError("At least one independently mapped SUM input is required")
+        input_locations = set()
+        expected = 0
+        for item in inputs:
+            binding = item["binding"]
+            site = location(binding)[:-1]
+            if site in input_locations or site == target_location[:-1] or site[:3] != target_location[:3]:
+                raise ValueError("SUM inputs must be distinct cells in the same table, excluding the result")
+            input_locations.add(site)
+            amount = item["amount"]
+            if type(amount) is not int or amount < 0 or not item.get("source", "").strip():
+                raise ValueError("Each SUM input requires an independently sourced nonnegative amount")
+            visible, _ = _saved_amount(binding)
+            if visible != amount:
+                raise ValueError("Saved SUM input disagrees with its source amount")
+            expected += amount
+
+        paragraph = _bound_paragraph(target)
+        controls = paragraph.findall(".//h:fieldBegin[@type='FORMULA']", NS)
+        if len(controls) != 1:
+            raise ValueError("Expected one live FORMULA control in the mapped SUM result")
+        field = controls[0]
+        ends = paragraph.findall(".//h:fieldEnd", NS)
+        matches = [end for end in ends if end.get("beginIDRef") == field.get("id")]
+        if not field.get("id") or len(matches) != 1 or matches[0].get("fieldid") != field.get("fieldid"):
+            raise ValueError("SUM field end does not match its start")
+        params = {node.get("name"): "".join(node.itertext()) for node in field.iter() if node.get("name")}
+        expression = params.get("Formula")
+        command = params.get("Command", "")
+        command_expression, separator, _ = command.partition("??")
+        if expression != expected_formula or not separator or command_expression != expected_formula:
+            raise ValueError("Saved SUM expression or Command disagrees with the independently mapped expression")
+        if "LastResult" not in params or ";;" not in command:
+            raise ValueError("SUM field lacks a saved result")
+        command_result = _parse_amount(command.rsplit(";;", 1)[1], "FORMULA Command cached result")
+        visible, _ = _saved_amount(target)
+        if visible != expected or command_result != expected:
+            raise ValueError("Saved SUM result disagrees with the independently calculated total")
+        checked.append({"table": target["table"], "row": target["row"], "col": target["col"],
+                        "input_count": len(inputs), "total": expected})
+    return checked
 
 
 def verify_carry_forward(spec):
@@ -347,13 +422,15 @@ if __name__ == "__main__":
     modes.add_argument("--role-summary", action="store_true", help="Check a user-facing role/count confirmation before asking")
     modes.add_argument("--carry-forward-check", action="store_true", help="Reconcile prior finance and current planned amounts with saved fields")
     modes.add_argument("--unit-divisibility-check", action="store_true", help="Check source-backed total and whole-won uniform unit cost without inventing items")
+    modes.add_argument("--sum-formula-check", action="store_true", help="Reconcile live SUM expressions and saved results with independent inputs")
     parser.add_argument("--scope-check", action="store_true", help="Require latest independent item scope and only-item restrictions before costing")
     args = parser.parse_args()
-    if args.scope_check and (args.role_summary or args.carry_forward_check or args.unit_divisibility_check):
+    if args.scope_check and (args.role_summary or args.carry_forward_check or args.unit_divisibility_check or args.sum_formula_check):
         parser.error("--scope-check applies only to saved per-person costing items")
     inventory = json.loads(args.inventory.read_text(encoding="utf-8-sig"))
     checked = (verify_role_summary(inventory) if args.role_summary else
                verify_carry_forward(inventory) if args.carry_forward_check else
+               verify_sum_formulas(inventory) if args.sum_formula_check else
                verify_uniform_divisibility(inventory) if args.unit_divisibility_check else verify(inventory, require_scope=args.scope_check))
     ok = not args.unit_divisibility_check or checked['status'] == 'PASS'
     print(json.dumps({"ok": ok, "checked": checked}, ensure_ascii=False))

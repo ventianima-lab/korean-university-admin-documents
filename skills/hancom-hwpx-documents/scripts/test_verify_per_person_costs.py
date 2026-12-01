@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
-from verify_per_person_costs import verify_role_summary, verify, verify_carry_forward
+from verify_per_person_costs import verify_sum_formulas, verify_role_summary, verify, verify_carry_forward
 
 
 class RoleConfirmationTests(unittest.TestCase):
@@ -136,14 +136,18 @@ class CarryForwardTests(unittest.TestCase):
         rows = ""
         for i, text in enumerate(self.texts):
             formula = ""
+            end = ""
             if i in self.formula_fields:
-                last_result, command = self.formula_fields[i]
+                last_result, command, *expressions = self.formula_fields[i]
+                expression = (f'<hp:stringParam name="Formula">{expressions[0]}</hp:stringParam>'
+                              if expressions else '')
                 formula = (f'<hp:ctrl><hp:fieldBegin id="f{i}" type="FORMULA"><hp:parameters>'
                            f'<hp:stringParam name="Command">{command}</hp:stringParam>'
                            f'<hp:stringParam name="LastResult">{last_result}</hp:stringParam>'
-                           f'</hp:parameters></hp:fieldBegin></hp:ctrl>')
+                           f'{expression}</hp:parameters></hp:fieldBegin></hp:ctrl>')
+                end = f'<hp:ctrl><hp:fieldEnd beginIDRef="f{i}"/></hp:ctrl>'
             rows += (f'<hp:tr><hp:tc><hp:cellAddr rowAddr="{i}" colAddr="0"/><hp:subList><hp:p>'
-                     f'<hp:run>{formula}<hp:t>{text}</hp:t></hp:run></hp:p></hp:subList></hp:tc></hp:tr>')
+                     f'<hp:run>{formula}<hp:t>{text}</hp:t>{end}</hp:run></hp:p></hp:subList></hp:tc></hp:tr>')
         xml = f'<?xml version="1.0"?><hp:root xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph"><hp:tbl>{rows}</hp:tbl></hp:root>'
         with ZipFile(self.saved, "w") as package:
             package.writestr("Contents/section0.xml", xml)
@@ -265,6 +269,52 @@ class CarryForwardTests(unittest.TestCase):
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('"prior_actual"', result.stdout)
+
+
+    def sum_spec(self):
+        self.formula_fields[6] = ("800", "=SUM(A4:A5)??%g,;;800", "=SUM(A4:A5)")
+        self._write_package()
+        return {"totals": [{
+            "target": self.binding(6),
+            "expression": "=SUM(A4:A5)",
+            "source": "Synthetic sheet: sum the two settlement rows",
+            "inputs": [
+                {"binding": self.binding(3), "amount": 300, "source": "Source row 1"},
+                {"binding": self.binding(4), "amount": 500, "source": "Source row 2"},
+            ],
+        }]}
+
+    def test_exact_expression_inputs_and_result_pass(self):
+        self.assertEqual(verify_sum_formulas(self.sum_spec())[0]["total"], 800)
+
+    def test_matching_display_and_caches_do_not_hide_the_wrong_sum_range(self):
+        spec = self.sum_spec()
+        self.formula_fields[6] = ("800", "=SUM(A3:A4)??%g,;;800", "=SUM(A3:A4)")
+        self._write_package()
+        with self.assertRaisesRegex(ValueError, "independently mapped expression"):
+            verify_sum_formulas(spec)
+
+    def test_wrong_command_range_rejected_even_when_formula_text_matches(self):
+        spec = self.sum_spec()
+        self.formula_fields[6] = ("800", "=SUM(A3:A4)??%g,;;800", "=SUM(A4:A5)")
+        self._write_package()
+        with self.assertRaisesRegex(ValueError, "independently mapped expression"):
+            verify_sum_formulas(spec)
+
+    def test_independent_input_amount_mismatch_fails(self):
+        spec = self.sum_spec()
+        self.texts[4] = "502"
+        self._write_package()
+        with self.assertRaisesRegex(ValueError, "source amount"):
+            verify_sum_formulas(spec)
+
+    def test_numeric_result_must_match_independent_sum_even_when_caches_agree(self):
+        spec = self.sum_spec()
+        self.texts[6] = "799"
+        self.formula_fields[6] = ("799", "=SUM(A4:A5)??%g,;;799", "=SUM(A4:A5)")
+        self._write_package()
+        with self.assertRaisesRegex(ValueError, "calculated total"):
+            verify_sum_formulas(spec)
 
 
 if __name__ == "__main__":
