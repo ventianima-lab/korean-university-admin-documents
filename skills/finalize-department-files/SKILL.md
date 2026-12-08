@@ -10,6 +10,8 @@ description: Finalize completed university department-file work and archive inco
 1. **First archive request:** Identify the scoped business packet and move the files into its working folder under the department's `00_작업중`. Reuse the existing working packet, or create a business-named working folder only when files will go into it. If a file is already in the working packet, leave it there and verify it. Apply this stage to completed packets, individual photos and documents, and newly received scans for work that already has a permanent archive. Do not move materials out of an existing permanent archive merely to stage a new addition.
 2. **Later archive request for that working packet:** Move only the scoped files already in the working packet when the user asks to archive that packet or those files again. File them in the verified permanent business folder, reusing the existing permanent packet for additions. A first request, the work's completion, or the mere availability of a permanent folder does not authorize both moves. If a request includes files still outside the working packet, stage those files and keep them there for a later request.
 
+For records verified as shared between departments, use the matching business packet in the established shared working area and apply the same two stages.
+
 Before executing, verify each source and the destination for the authorized stage. Record the source, destination, stage, and size and SHA-256 before and after each move. On first-stage handoff, verify the files are in the working packet and no permanent records were added, replaced, or removed. On final handoff, verify the later request, the working source paths, and the resulting permanent paths and hashes. Apply permanent-folder classification, canonical replacement, and closeout-only cleanup only during the authorized final stage.
 
 Do not broaden the cleanup to unrelated files merely because they share the same work folder.
@@ -144,7 +146,7 @@ Before every move:
 
 1. resolve explicit absolute source, target, and target parent paths;
 2. confirm the source has not drifted from the dossier's size and SHA-256;
-3. validate containment in the scoped department working packet for the first stage, or run the deterministic final target-policy validator for permanent filing;
+3. validate containment in the scoped business working packet for the first stage, or run the deterministic final target-policy validator for permanent filing;
 4. confirm the target does not exist;
 5. ensure the classification row and evidence are complete.
 
