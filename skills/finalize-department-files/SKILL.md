@@ -5,17 +5,22 @@ description: Finalize completed university department-file work and archive inco
 
 # Finalize Department Files
 
-Treat completed-work archiving as verified records closeout. Handle incoming scans for ongoing work using the scoped path below.
+## Archive in two stages
+
+1. **First archive request:** Identify the scoped business packet and move the files into its working folder under the department's `00_작업중`. Reuse the existing working packet, or create a business-named working folder only when files will go into it. If a file is already in the working packet, leave it there and verify it. Apply this stage to completed packets, individual photos and documents, and newly received scans for work that already has a permanent archive. Do not move materials out of an existing permanent archive merely to stage a new addition.
+2. **Later archive request for that working packet:** Move only the scoped files already in the working packet when the user asks to archive that packet or those files again. File them in the verified permanent business folder, reusing the existing permanent packet for additions. A first request, the work's completion, or the mere availability of a permanent folder does not authorize both moves. If a request includes files still outside the working packet, stage those files and keep them there for a later request.
+
+Before executing, verify each source and the destination for the authorized stage. Record the source, destination, stage, and size and SHA-256 before and after each move. On first-stage handoff, verify the files are in the working packet and no permanent records were added, replaced, or removed. On final handoff, verify the later request, the working source paths, and the resulting permanent paths and hashes. Apply permanent-folder classification, canonical replacement, and closeout-only cleanup only during the authorized final stage.
 
 Do not broaden the cleanup to unrelated files merely because they share the same work folder.
 
 ## Archiving means moving local files
 
-Treat “아카이빙” or “archive these files” as an instruction to move the scoped local originals into the verified business folder. Apply this to individual photos, scans, and supporting documents as well as completed packets. Leave a local source in place only if the user asks for a copy or retention, or a concrete conflict or access problem blocks the move. Record a blocked move as incomplete even if a safe copy already exists.
+Treat “아카이빙” or “archive these files” as an instruction to move scoped local originals to the destination for the authorized stage. Leave a local source in place if it is already in the correct location for that stage, the user asks for a copy or retention, or a concrete conflict or access problem blocks the move. Record a blocked move as incomplete even if a safe copy already exists.
 
 For an email or cloud attachment with no local source, retrieve the file and move the downloaded working file into the packet. Record the message or cloud item and the original attachment name as provenance. An instruction to archive the file does not change the original email or cloud item.
 
-If an earlier pass copied the file into the intended destination, compare source and destination size and SHA-256 before correcting it. Follow the authorized duplicate-handling policy for the earlier copy and verify its recovery path before moving the original into the freed destination. Verify that the original local path and task-created staging paths are absent and that the destination size and SHA-256 match the pre-move source. Record the earlier copy's disposition. If an unexpected collision or verification failure occurs, preserve the surviving files and report the specific blocker.
+If an earlier pass copied the file into the intended destination for the authorized stage, compare source and destination size and SHA-256 before correcting it. Follow the authorized duplicate-handling policy for the earlier copy and verify its recovery path before moving the original into the freed destination. Verify source absence for files actually moved and match destination size and SHA-256 to the pre-move source. Record the earlier copy's disposition. If an unexpected collision or verification failure occurs, preserve the surviving files and report the specific blocker.
 
 ## Originals inside an active working packet
 
@@ -37,7 +42,7 @@ Treat a chronological assignment made from unreliable metadata as provisional ev
 
 ## Incoming scans for an existing business packet
 
-Use this scoped path when asked to archive incoming scans, even if the underlying work is ongoing. Establish the packet and its current status from current evidence. Put the authoritative scan in the existing business folder inside `00_작업중` when the work is ongoing; if the work is already archived, put it directly in the existing permanent business packet. Scan arrival alone does not complete the work or authorize moving editable sources, closing the task, or clearing its working folder. Apply closeout-only residue and completion checks only to an actual authorized closeout.
+Identify the working packet for incoming scans. During the first stage, inventory and compare the incoming scans with relevant scans in the working packet and any existing permanent packet. Keep incoming candidates in the working packet under distinct names when they collide. Scan arrival alone does not authorize moving editable sources or closing the packet. Use the checks below to establish equivalence and recency. Replace canonical scans or move superseded scans to a review area only during authorized final filing, within the user's approved scope.
 
 Before any scan move, inventory incoming scanned PDFs and images together with existing scanned PDFs and images throughout the actual destination business packet, including differently named files. Scope the inventory to that packet, not unrelated records. Compare incoming scans with one another and with destination scans: inspect every page, page order, signatures, stamps, handwriting, approvals, and attachments. A matching title, filename collision, or different compression or hash does not establish equivalence. Preserve materially distinct evidence and non-scan editable files in their existing grouping.
 
@@ -100,7 +105,7 @@ Do not confuse reference years, regulation revision years, quoted prior records,
 - Keep supporting attachments with the business packet when they are needed to understand or audit it, even when an attachment has an older reference date or a different document form.
 - Treat a public letter as a form, not automatically as a business function.
 - Do not split scans from the packet they evidence.
-- For recurring records such as instructor parking rosters, use the workspace's versioned record-series destination and block any path that disagrees with it.
+- For permanent filing of recurring records such as instructor parking rosters, use the workspace's versioned record-series destination and block any path that disagrees with it.
 
 ## 5. Standardize filenames from verified content
 
@@ -139,7 +144,7 @@ Before every move:
 
 1. resolve explicit absolute source, target, and target parent paths;
 2. confirm the source has not drifted from the dossier's size and SHA-256;
-3. run the deterministic target-policy validator;
+3. validate containment in the scoped department working packet for the first stage, or run the deterministic final target-policy validator for permanent filing;
 4. confirm the target does not exist;
 5. ensure the classification row and evidence are complete.
 
@@ -156,7 +161,7 @@ Exact duplicates are not permission to delete. Retain the authoritative business
 - Keep report-only diagnosis non-mutating for the source. Perform repairs, moves, or deletions only within the user's authorized scope. Call the problem resolved only after the originally failing operation succeeds in that scope; otherwise report verified findings, the unconfirmed cause, and the remaining discriminating check.
 
 
-## 8. Record and verify closeout
+## 8. Record and verify the authorized stage
 
 Produce at least:
 
@@ -168,6 +173,6 @@ verification_report.md
 index_reconciliation.md
 ```
 
-The move manifest records source, target, size, SHA-256 before/after, status, reason, evidence, and policy version. Refresh the operational index, verify every final path, rerun record-series audits, check task residue and empty task-created folders, and confirm changed files have no taxonomy-mismatch flags.
+The move manifest records stage, source, target, size, SHA-256 before/after, status, reason, evidence, and policy version. Refresh the operational index and verify every destination for the authorized stage. For permanent filing, rerun record-series audits and confirm changed files have no taxonomy-mismatch flags. Check for task residue and empty task-created folders only after authorized closeout.
 
-Report authoritative final paths, counts, hash results, index timestamp, preserved unresolved items, and deletion candidates. Never make the user reconstruct the outcome from raw manifests.
+Report the completed stage and verified paths, counts, hash results, index timestamp, preserved unresolved items, and deletion candidates. Never make the user reconstruct the outcome from raw manifests.
