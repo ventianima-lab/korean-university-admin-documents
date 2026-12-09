@@ -37,6 +37,8 @@ When the requested material is a meeting handout, checklist or quick operational
 
 Keep information that must be compared in editable tables with meaningful labels, such as action, deadline and owner. Give each distinct system or case its own labeled row or short list. Put a critical warning beside the step it qualifies and use one action per item where practical. Avoid continuous explanatory paragraphs for schedules, procedures and cautions when the reader needs a lookup aid. For an approved appendix or supplemental page, keep the official fixed pages and the user's saved changes outside that scope.
 
+For a Korean institutional handout, prefer the institution’s own issued notices, attachments and department materials as style references. If the user requests monochrome or plain Hangul formatting, use black text and rules on unfilled table cells. Express emphasis through type weight, labels, indentation and numbering. When the user narrows the workflow to the system or cases the intended readers actually use, remove unrelated paths from the newly authored guide and verify that each required action is still available in the selected workflow.
+
 Before saving, map every original or required date, actor, action, distinction and tentative status to its new row or item. In the exact final render at normal reading size, verify that a reader can identify deadlines, next steps and warnings by scanning labels and emphasized text, and that no table or item clips, wraps awkwardly or carries information into the wrong row. Preserve source-backed conditions and exceptions when shortening sentences. Use concise wording and an appropriate layout before considering smaller type.
 
 ## Fill from an independent inventory
