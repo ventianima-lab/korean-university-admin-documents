@@ -31,6 +31,18 @@ class InspectionDates(unittest.TestCase):
             z.writestr('Contents/section0.xml', '<root xmlns:hp="'+HP[1:-1]+'">'
                        + ''.join(map(table, records)) + '</root>')
 
+    def test_automatic_gate(self):
+        from verify_inspection_dates import check_filled_records
+        self.write(['2031. . .'] * 3 + ['2031년 월 일'])
+        check_filled_records(self.path)
+        self.write(self.good)
+        check_filled_records(self.path)
+        for date_set in [['2031.2.1.', '2031. . .', '2031.2.3.', '2031년 월 일'],
+                         self.good[:3] + ['2031년 2월 4일']]:
+            self.write(self.good, date_set)
+            with self.assertRaises(ValueError):
+                check_filled_records(self.path)
+
     def test_distinct_records(self):
         self.write(self.good, ['2031.2.4.']*4)
         self.assertEqual(verify(self.path, [self.expected, '2031-02-04'])['fields_checked'], 8)

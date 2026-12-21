@@ -49,6 +49,23 @@ def fields(table):
     return values
 
 
+def check_filled_records(path):
+    # Structural checks also run on blank masters. Only check populated records.
+    with ZipFile(path) as package:
+        for part in package.namelist():
+            if not re.fullmatch(r'Contents/section\d+\.xml', part):
+                continue
+            for index, table in enumerate(ET.fromstring(package.read(part)).iter(HP+'tbl')):
+                values = fields(table)
+                if not values[3] or sum(map(bool, values[:3])) < 2:
+                    continue
+                if not any(len(re.findall(r'\d+', v)) >= 2 for group in values for v in group):
+                    continue
+                dates = [normalized(group[0]) if len(group) == 1 else None for group in values]
+                if None in dates or len(set(dates)) != 1:
+                    raise ValueError(f'{part} table={index}: four inspection dates must be complete and equal')
+
+
 def verify(path, expected):
     if not expected:
         raise ValueError('Provide the independently confirmed date for each record')

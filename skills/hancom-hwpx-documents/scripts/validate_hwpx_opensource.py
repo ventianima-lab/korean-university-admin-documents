@@ -295,6 +295,12 @@ def main() -> None:
     parser.add_argument("--table-grid-only", action="store_true",
                         help="Check section packaging, table row counts, cell addresses and spans; no rendering")
     args = parser.parse_args()
+    from verify_inspection_dates import check_filled_records
+    for source in args.inputs:
+        try:
+            check_filled_records(source)
+        except (ValueError, ET.ParseError) as exc:
+            parser.error(f"{source}: {exc}")
     if args.table_grid_only and (args.sections_only or args.images_only or args.fields_only
                                  or args.fields or args.roundtrip_dir):
         parser.error("--table-grid-only cannot be combined with other validation modes or roundtrip")
