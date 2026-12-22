@@ -1,6 +1,6 @@
 ---
 name: uerp-accounting-resolutions
-description: Look up, draft, revise, attach evidence to, and verify Korean university U-ERP 수입결의서 and 지출결의서 in 작성 status. Use for verified supplementary-budget lookup and draft entry, prior ERP resolutions, 결의내용, 관련첨부파일, and checks of the printed resolution. Extend the workflow only after an additional operation has been verified in an authorized real task.
+description: Look up, draft, revise, attach evidence to, and verify Korean university U-ERP 수입결의서 and 지출결의서 in 작성 status. Use for verified 본예산신청 and supplementary-budget lookup and draft entry, prior ERP resolutions, 결의내용, 관련첨부파일, and checks of the printed resolution. Extend the workflow only after an additional operation has been verified in an authorized real task.
 ---
 
 # U-ERP 수입·지출결의
@@ -34,6 +34,14 @@ description: Look up, draft, revise, attach evidence to, and verify Korean unive
 - `예산회계 → 부서예산업무 → 예산신청 → 추경예산신청`의 신청 입력, 제출, 승인 후 예산 반영은 각각 별도 단계다. 현재 차수와 대상 부서 등 입력 조건을 확인하고 신청 목록에서 중복을 점검한다. 동일 사업 선례에서 수입·지출을 각각 신청한 경우에는 현재 지침과 양쪽 계정을 확인한 뒤 같은 금액을 각각의 수지구분에 매핑한다. 회신기한이 있으면 요청과 반영 확인의 일정 판단에 사용한다. 조회나 오류 진단 요청만 받은 경우에는 신청을 저장하거나 제출하지 않는다.
 
 - 추경 반영 후 편성현황 증빙이 필요한 경우 `예산편성현황조회 → 사업별 편성내역`에서 학과·사업·계정·수지구분을 맞춘다. 해당 행의 실제 전체편성예산·전체집행금액·잔액을 읽고, `엑셀 내려받기`의 열 선택 팝업에서 `확인`을 눌러 내려받는다. 엑셀의 대상 행과 수치를 화면과 대조한 뒤 붙임으로 사용한다.
+
+## 본예산신청 임시저장
+
+1. 현행 공지와 편성요구표에서 회계연도·회계구분·예산부서·수지구분·계정·요구액을 대조한다. 수입 예시 문구만으로 금액을 등록하지 않는다.
+2. 예산회계 → 부서예산업무 → 예산신청 → 본예산신청에서 기본 연도와 신청 대상 연도를 구분한다. 신청기간 경고가 뜨면 연도와 일정을 확인한다. 대상 조건으로 예산신청번호 옆 돋보기에서 기존 신청을 먼저 확인하고 중복이 없을 때만 신규를 선택한다.
+3. 사업계획서의 사업코드 돋보기에서 조회해 사업명·분류·전년도 편성액을 대조한다. 상세내역 행추가 후 계정코드 돋보기에서 계정코드/명 입력 후 Enter로 검색하고 계정명·등급을 확인한다.
+4. 예산신청내용을 적고 산출근거 팝업에서 품목별 행을 추가한다. 단가와 수량이 확인되면 품목명과 단가*수량을 입력하고 Enter로 자동 계산한다. 역산한 단가는 원래 금액과 곱셈 결과를 대조한다. 각 행과 합계가 요구표와 일치할 때 확인 후 저장한다.
+5. 신청번호로 다시 조회해 부서·회계·사업·계정·신청예산·처리상태를 확인하고 산출근거 팝업을 다시 열어 모든 행을 검산한다. 임시저장 요청이면 제출하지 않는다.
 
 ## 추경예산 신청과 임시저장
 
