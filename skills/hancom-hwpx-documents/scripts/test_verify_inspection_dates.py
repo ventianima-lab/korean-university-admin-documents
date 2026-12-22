@@ -43,6 +43,20 @@ class InspectionDates(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_filled_records(self.path)
 
+    def test_nested_confirmation(self):
+        for day in ('03.', '', '04.'):
+            cells = ''.join(f'<hp:tc><hp:subList><hp:p><hp:run><hp:t>{v}</hp:t></hp:run></hp:p></hp:subList></hp:tc>'
+                            for v in ('2031.', '02.', day))
+            nested = '<hp:tbl><hp:tr>'+cells+'</hp:tr></hp:tbl>'
+            xml = table(self.good[:3]+['DATE']).replace('<hp:t>DATE</hp:t>', nested)
+            with ZipFile(self.path, 'w') as package:
+                package.writestr('Contents/section0.xml', '<root xmlns:hp="'+HP[1:-1]+'">'+xml+'</root>')
+            if day == '03.':
+                self.assertEqual(verify(self.path, [self.expected])['fields_checked'], 4)
+            else:
+                with self.assertRaises(ValueError):
+                    verify(self.path, [self.expected])
+
     def test_distinct_records(self):
         self.write(self.good, ['2031.2.4.']*4)
         self.assertEqual(verify(self.path, [self.expected, '2031-02-04'])['fields_checked'], 8)

@@ -507,3 +507,5 @@ Inspect the exact saved file rather than only the builder inputs:
 - Confirm the user's latest edits and grouping survive, and no unrequested archiving or extra PDF delivery occurred. Create PDFs only for a request or confirmed printing/submission need; keep minimum verification-only PDFs outside the active records folder.
 
 Failure in any target field or association blocks completion even if amounts, XML parsing, or page counts pass. Keep the field map and comparison results in technical work records, not in the official form.
+
+- 검수조서의 납품년월일·납품기한·검수일자·하단 확인일은 건별로 같은 날짜를 입력한다. 사진 아래 확인문 다음의 무테두리 중첩표는 연·월·일 세 셀을 모두 채우고 서명표와 구분한다. 저장본에 verify_inspection_dates.py를 실행하고 네 위치의 인쇄 표시를 확인한다.

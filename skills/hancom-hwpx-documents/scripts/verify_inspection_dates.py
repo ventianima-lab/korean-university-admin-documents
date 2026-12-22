@@ -41,7 +41,21 @@ def fields(table):
             # Only the confirmation statement owns this date. Ignore nested signer tables.
             for i, line in enumerate(lines):
                 if re.fullmatch(r'상기와같이검수하였음[.]?', line):
-                    values[3].append(''.join(lines[i+1:]))
+                    # A borderless, single-row date table may precede a separate signer grid.
+                    parts = list(lines[i+1:])
+                    for following in paragraphs[i+1:]:
+                        for nested in following.findall(HP+'run/'+HP+'tbl'):
+                            rows = nested.findall(HP+'tr')
+                            if len(rows) != 1:
+                                continue
+                            fields_in_row = rows[0].findall(HP+'tc')
+                            if len(fields_in_row) != 3:
+                                continue
+                            tokens = [''.join(paragraph_text(p) for p in field.findall(
+                                HP+'subList/'+HP+'p')).strip() for field in fields_in_row]
+                            if all(re.fullmatch(r'[0-9년월일. /-]*', t) for t in tokens):
+                                parts.extend(tokens)
+                    values[3].append(''.join(parts))
         for i, label in enumerate(cells):
             role = LABELS.get(label.rstrip(':：'))
             if role is not None:
